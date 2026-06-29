@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      width: 340px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1a1a1a;
+      color: #e0e0e0;
+    }
+
+    .header {
+      background: #2a2a2a;
+      padding: 16px;
+      border-bottom: 2px solid #666666;
+    }
+    
+    .header h1 {
+      font-size: 16px;
+      color: #ffffff;
+    }
+    
+    .header p {
+      font-size: 11px;
+      color: #999999;
+      margin-top: 4px;
+    }
+
+    .toggle-section {
+      padding: 16px;
+      background: #252525;
+      border-bottom: 1px solid #3a3a3a;
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    
+    .toggle-row:last-child { margin-bottom: 0; }
+
+    .toggle-label {
+      font-size: 13px;
+      font-weight: 500;
+    }
+    
+    .toggle-label .status {
+      font-size: 11px;
+      color: #888888;
+      font-weight: normal;
+      margin-top: 2px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #444444;
+      transition: .3s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #cccccc;
+      transition: .3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #666666;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+      background-color: #ffffff;
+    }
+
+    input:disabled + .slider {
+      background-color: #333333;
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    .site-row.disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .stats {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: #252525;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    
+    .stat-number {
+      font-size: 22px;
+      font-weight: bold;
+      color: #bbbbbb;
+    }
+    
+    .stat-label {
+      font-size: 11px;
+      color: #888888;
+      margin-top: 4px;
+    }
+
+    .categories {
+      padding: 0 16px 16px;
+    }
+    
+    .category-header {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #777777;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .category {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #3a3a3a;
+    }
+    
+    .category-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+    
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    
+    .dot.necessary { background: #aaaaaa; }
+    .dot.performance { background: #888888; }
+    .dot.advertising { background: #555555; }
+    .dot.functional { background: #777777; }
+    .dot.unknown { background: #666666; }
+
+    .category-count {
+      font-size: 13px;
+      color: #bbbbbb;
+      font-weight: bold;
+    }
+
+    .allowed-text {
+      color: #aaaaaa;
+      font-size: 11px;
+    }
+
+    .actions {
+      padding: 0 16px 16px;
+    }
+    
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #333333;
+      color: #bbbbbb;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    button:hover {
+      background: #444444;
+      color: #ffffff;
+    }
+    
+    button.primary {
+      background: #555555;
+      color: #ffffff;
+    }
+    
+    button.primary:hover {
+      background: #666666;
+    }
+
+    .footer {
+      padding: 12px 16px;
+      background: #2a2a2a;
+      font-size: 10px;
+      color: #777777;
+      text-align: center;
+      line-height: 1.5;
+    }
+    
+    .footer .allowed { color: #aaaaaa; }
+    .footer .blocked { color: #888888; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Cookie Rejector</h1>
+    <p>Blocks ads & tracking. Allows necessary & performance.</p>
+  </div>
+
+  <div class="toggle-section">
+    <div class="toggle-row">
+      <div class="toggle-label">
+        <div>Global Blocking</div>
+        <div class="status" id="globalStatus">Active</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="globalToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="toggle-section">
+    <div class="toggle-row" id="siteRow">
+      <div class="toggle-label">
+        <div id="siteHostname">Current Site</div>
+        <div class="status" id="siteStatus">Blocking active</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="siteToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-number" id="blocked">0</div>
+      <div class="stat-label">Blocked Today</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" id="removed">0</div>
+      <div class="stat-label">Removed Today</div>
+    </div>
+  </div>
+
+  <div class="categories">
+    <div class="category-header">Cookie Categories</div>
+    <div class="category">
+      <div class="category-name">
+        <span class="dot necessary"></span>
+        Strictly Necessary
+      </div>
+      <span class="allowed-text">Allowed</span>
+    </div>
+    <div class="category">
+      <div class="category-name">
+        <span class="dot performance"></span>
+        Performance & Analytics
+      </div>
+      <span class="allowed-text">Allowed</span>
+    </div>
+    <div class="category">
+      <div class="category-name">
+        <span class="dot advertising"></span>
+        Advertising & Tracking
+      </div>
+      <span class="category-count" id="adCount">0</span>
+    </div>
+    <div class="category">
+      <div class="category-name">
+        <span class="dot functional"></span>
+        Functional & Social
+      </div>
+      <span class="category-count" id="funcCount">0</span>
+    </div>
+    <div class="category">
+      <div class="category-name">
+        <span class="dot unknown"></span>
+        Unknown / Other
+      </div>
+      <span class="category-count" id="unknownCount">0</span>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button id="cleanNow">Clean Cookies Now</button>
+  </div>
+
+  <div class="footer">
+    <span class="allowed">Light Grey = Allowed</span> &bull; 
+    <span class="blocked">Dark Grey = Blocked</span><br>
+    Click toggles to control blocking behavior
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

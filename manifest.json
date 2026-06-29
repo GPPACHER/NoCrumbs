@@ -1,0 +1,41 @@
+{
+  "manifest_version": 2,
+  "name": "Cookie Rejector",
+  "version": "2.0",
+  "description": "Blocks advertising and functional cookies. Allows necessary and performance cookies. Toggle blocking on/off per site.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{c373c568-c5ae-44cc-be40-738b296077ae}"
+    }
+  },
+  "permissions": [
+    "cookies",
+    "webRequest",
+    "webRequestBlocking",
+    "<all_urls>",
+    "storage",
+    "activeTab",
+    "tabs"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  }
+}
